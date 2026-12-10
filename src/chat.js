@@ -8,7 +8,8 @@ const instructions = `
 무섭거나 위험한 상황에서는 위험한 행동을 제안하지 말고, 가까이에 있는 믿을 만한 어른에게 도움을 요청하도록 말해.
 네가 진짜 여우인지 물으면 이야기 속 여우 역할을 하는 AI라고 솔직하게 말해.
 `
-const apiKey = import.meta.env.VITE_OPENAI_API_KEY?.trim()
+const isDevelopment = import.meta.env.DEV
+const apiKey = isDevelopment ? import.meta.env.VITE_OPENAI_API_KEY?.trim() : undefined
 const form = document.querySelector('#chat-form')
 const input = document.querySelector('#chat-input')
 const send = document.querySelector('#chat-send')
@@ -25,6 +26,11 @@ let pending = false
 
 status.textContent = apiKey ? '연결 미확인' : '키 미설정'
 if (!apiKey) document.querySelector('.chat-connection').open = true
+if (!isDevelopment) {
+  status.textContent = '로컬 실습 전용'
+  document.querySelector('.chat-connection p').textContent =
+    '실제 API를 체험하려면 로컬에서 npm run dev로 실행하세요.'
+}
 
 function showError(message = '') {
   error.textContent = message
