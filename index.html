@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f4e8" />
+    <title>모모의 이야기 숲</title>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="forest" aria-labelledby="forest-title">
+        <div class="forest-copy">
+          <p class="forest-label"><span aria-hidden="true">✦</span> 여우 친구 모모</p>
+          <h1 id="forest-title">모모의<br />이야기 숲</h1>
+          <p>모모와 함께 상상의 숲을 탐험해 봐!</p>
+        </div>
+        <img class="forest-art" src="/src/assets/momo.webp" alt="숲속에서 한 발을 들어 인사하는 주황색 여우 모모" />
+      </section>
+
+      <section class="chat" aria-labelledby="chat-title">
+        <header class="chat-header">
+          <div class="chat-avatar" aria-hidden="true">🦊</div>
+          <div>
+            <h2 id="chat-title">모모와 이야기하기</h2>
+            <p>이야기 속 AI 여우 친구</p>
+          </div>
+          <button id="chat-reset" type="button"><span aria-hidden="true">↻</span> 새 대화</button>
+        </header>
+        <div id="chat-log" role="log" aria-label="대화 기록" tabindex="0">
+          <article class="chat-message chat-message-assistant" id="chat-welcome">
+            <strong>모모</strong>
+            <p>안녕! 나는 숲에 사는 여우 모모야. 🐾<br />오늘은 우리 무슨 이야기를 해 볼까?</p>
+          </article>
+        </div>
+        <p id="chat-loading" role="status"></p>
+        <div id="chat-starters" class="chat-starters" role="group" aria-label="이야기 시작하기">
+          <button type="button"><span aria-hidden="true">🌙</span> <span class="starter-text">짧은 모험 이야기를 들려줘</span></button>
+          <button type="button"><span aria-hidden="true">🍄</span> <span class="starter-text">숲속 수수께끼를 내 줘</span></button>
+          <button type="button"><span aria-hidden="true">☁️</span> <span class="starter-text">구름은 왜 떠 있어?</span></button>
+        </div>
+        <form id="chat-form">
+          <label class="visually-hidden" for="chat-input">모모에게 보낼 이야기</label>
+          <textarea id="chat-input" rows="2" placeholder="모모에게 이야기해 줘…" required></textarea>
+          <button id="chat-send" type="submit" disabled>보내기 <span aria-hidden="true">↑</span></button>
+        </form>
+        <p id="chat-error" role="alert" hidden></p>
+        <details class="chat-connection">
+          <summary>API 상태 · <span id="chat-status" role="status"></span></summary>
+          <p>키 설정이 필요하면 프로젝트의 .env.local을 확인하고 개발 서버를 다시 시작하세요.</p>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
